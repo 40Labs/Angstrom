@@ -4,7 +4,7 @@ The bedside display is one frontend for a future shared Angstrom core. Initially
 
 ## Implemented today
 
-`apps/display/public/` contains the frontend, direct public Open-Meteo weather adapter, browser-local preferences, and cache. Calendar events are samples. No core, node agent, or multi-room synchronization is implemented yet.
+`apps/display/public/` contains the frontend, direct public Open-Meteo weather adapter, browser-local preferences, and cache. Calendar events are samples. A separate unverified development foundation in `services/core/` and `apps/dashboard/` provides simulated display-mode commands, typed validation, in-memory state and WebSocket snapshots. Durable storage, authenticated APIs, physical hardware, node agents and production multi-room synchronization are not implemented.
 
 ## Planned components
 
@@ -13,7 +13,7 @@ The bedside display is one frontend for a future shared Angstrom core. Initially
 - Display: present state and submit user requests, retaining only temporary caches and local presentation settings.
 - Node agent: stable node ID and room, local microphone/speaker, screen control, and device health.
 
-Add `services/core/`, `agents/node/`, and shared API contracts when implementation begins. A phone can be a frontend without a hardware agent; a microphone node can exist without a display.
+Extend `services/core/` and typed contracts; add `agents/node/` when node implementation begins. A phone can be a frontend without a hardware agent; a microphone node can exist without a display.
 
 ## Synchronization contract
 
@@ -24,3 +24,7 @@ Commands use unique IDs and confirmed results to prevent duplicate execution. Do
 Voice requests will carry node ID, room, verified speaker, and conversation ID. Coordinate multiple microphones to avoid duplicate interactions. Speaker verification and sensitive-action approval remain unimplemented.
 
 Next steps: implement the core API, move weather behind it, add authenticated read-only Google Calendar, then register the first Pi node and implement synchronization. GitHub distributes code, never live calendar data or private runtime state.
+
+## Knowledge and intelligence
+
+Curated knowledge is authored in an access-controlled shared knowledge base, then synchronized into a validated local SQLite representation. Use exact aliases, structured queries and full-text search before optional embedding retrieval and selective AI reasoning. See [knowledge architecture](KNOWLEDGE.md). Drive knowledge cannot register tools or authorize execution; runtime policy remains in Core. No knowledge synchronization or search has yet been implemented.
