@@ -35,9 +35,15 @@ Open http://127.0.0.1:8080 in your browser. No frontend dependencies or build ar
 - Sample calendar layout with day navigation and event details.
 - Night-mode visual dimming, fullscreen control, responsive layout, and saved local preferences.
 
-Google Calendar access in the chat is separate from this app. The display does not yet have an authenticated calendar integration. Core services, node agents, multi-room synchronization, voice, automatic boot, and physical backlight control remain planned.
+Google Calendar access in the chat is separate from this app. The display does not yet have an authenticated calendar integration. The separate development foundation in `services/core/` and `apps/dashboard/` introduces an in-memory simulated Core, validated native commands, REST/WebSocket state and a React/Vite dashboard. It is not a verified production build. Node agents, durable state, authentication, voice, physical control and Google integrations remain planned.
 
 See [architecture](docs/ARCHITECTURE.md), [branding](docs/BRAND.md), and [Pi setup](docs/RASPBERRY_PI.md).
+
+## Core development preview
+
+See [development setup](docs/DEVELOPMENT.md) for Python and Node prerequisites, local testing, and live Mac-to-Pi preview. The legacy display and existing Sites build remain independent.
+
+See [knowledge architecture](docs/KNOWLEDGE.md) for the planned curated knowledge import and local retrieval model.
 
 ## Build for Sites
 
@@ -51,6 +57,6 @@ This copies frontend source into generated `dist/`, matching `.openai/hosting.js
 
 Repository: https://github.com/40Labs/Angstrom
 
-The authoring checkout uses `upstream` for 40Labs/Angstrom and `origin` for the johnpforte/Angstrom fork, separate from the Sites publishing workflow. Source changes can be pushed to the fork and proposed to upstream through pull requests. The Raspberry Pi should pull merged updates from the 40Labs repository.
+Use feature branches in the official 40Labs repository and review changes through pull requests. The personal fork remains an optional contributor workflow. Keep Sites publishing independent. Deploy approved releases to the Raspberry Pi; do not deploy arbitrary branch updates automatically.
 
 Never commit account tokens, passwords, `.env` files, or private runtime/provider data. GitHub transfers code; the future core will synchronize live application state.
