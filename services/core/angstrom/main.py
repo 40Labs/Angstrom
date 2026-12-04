@@ -8,7 +8,7 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import ValidationError
 
 from .contracts import Command, Snapshot
-from .core import Core, UnknownTool
+from .core import Core, UnknownTool, InvalidTransition
 
 
 def create_app(core: Core | None = None) -> FastAPI:
@@ -29,6 +29,8 @@ def create_app(core: Core | None = None) -> FastAPI:
             return core.execute(request.tool, request.arguments)
         except UnknownTool:
             raise HTTPException(status_code=404, detail="Unknown or unavailable tool")
+        except InvalidTransition as exc:
+            raise HTTPException(status_code=409, detail=str(exc))
         except ValidationError:
             raise HTTPException(status_code=422, detail="Invalid tool arguments")
 

@@ -51,3 +51,7 @@ Commit a generated package-lock.json after the first successful install; use npm
 - Future Codex jobs use isolated worktrees, approved paths and commands, test results and explicit deployment approval. Worktrees are not security sandboxes.
 
 Traceability: M02-T03 through T06 (prototype), M05-T01 through T04 and T06 (prototype), ARC-001 and ARC-003 (limited proof of concept). Hardware and production acceptance remain unverified.
+
+## Display mode commissioning
+
+See [UI modes](UI_MODES.md). The three distinct layouts share the same local Core. Mode controls and simulated assistant/power controls are development-only. All provider data is labeled sample. Test the independent state axes and return behavior before merging.

@@ -28,3 +28,7 @@ Next steps: implement the core API, move weather behind it, add authenticated re
 ## Knowledge and intelligence
 
 Curated knowledge is authored in an access-controlled shared knowledge base, then synchronized into a validated local SQLite representation. Use exact aliases, structured queries and full-text search before optional embedding retrieval and selective AI reasoning. See [knowledge architecture](KNOWLEDGE.md). Drive knowledge cannot register tools or authorize execution; runtime policy remains in Core. No knowledge synchronization or search has yet been implemented.
+
+## Display modes
+
+The React development dashboard now has separate Dashboard, Ambient and Assistant layouts with reusable widgets, synthetic fixtures and a shared commissioning control surface. Core maintains distinct layout, activity and simulated power fields, with a deterministic return-to-previous-mode operation. See [UI modes](UI_MODES.md) for state contracts, scope and verification. No real TV power, voice, AI, provider-backed widgets or per-room state are implemented.
