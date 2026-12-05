@@ -32,3 +32,7 @@ Curated knowledge is authored in an access-controlled shared knowledge base, the
 ## Display modes
 
 The React development dashboard now has separate Dashboard, Ambient and Assistant layouts with reusable widgets, synthetic fixtures and a shared commissioning control surface. Core maintains distinct layout, activity and simulated power fields, with a deterministic return-to-previous-mode operation. See [UI modes](UI_MODES.md) for state contracts, scope and verification. No real TV power, voice, AI, provider-backed widgets or per-room state are implemented.
+
+## OS commissioning constraint
+
+The current 32-bit Pi OS is a temporary browser-only development environment. The production target remains supported 64-bit Raspberry Pi OS Desktop (ARM64), independently commissioned and verified before local deployment. Mac-to-Pi SSH has been demonstrated; browser UI and remaining hardware checks are pending. See [Pi commissioning](RASPBERRY_PI.md).

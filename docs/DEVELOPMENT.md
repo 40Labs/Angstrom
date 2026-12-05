@@ -55,3 +55,7 @@ Traceability: M02-T03 through T06 (prototype), M05-T01 through T04 and T06 (prot
 ## Display mode commissioning
 
 See [UI modes](UI_MODES.md). The three distinct layouts share the same local Core. Mode controls and simulated assistant/power controls are development-only. All provider data is labeled sample. Test the independent state axes and return behavior before merging.
+
+## Temporary commissioning OS
+
+The current Pi may act as a browser-only development client on its existing 32-bit OS. SSH is connected; migration to a supported 64-bit Raspberry Pi OS Desktop is an outstanding M01-T01 requirement before production commissioning. See [Pi commissioning](RASPBERRY_PI.md) for remote Chromium launch and migration checks.
