@@ -35,13 +35,16 @@ def validate_duration(seconds):
         raise ValueError("Duration must be greater than zero and at most 30 seconds")
 
 class PortAudioBackend:
-    def __init__(self, input_device=None, output_device=None, rate=16000, channels=1):
+    def __init__(self, input_device=None, output_device=None, rate=16000, channels=1,
+                 output_rate=None, output_channels=None):
         import sounddevice as sd
         self.sd = sd
         self.input_device = input_device
         self.output_device = output_device
         self.rate = rate
         self.channels = channels
+        self.output_rate = output_rate
+        self.output_channels = output_channels
 
     def devices(self):
         return [dict(d) for d in self.sd.query_devices()]
@@ -61,6 +64,8 @@ class PortAudioBackend:
 
     def play(self, audio):
         device = select_device(self.devices(), self.output_device, "output")
+        audio = convert_pcm(audio, self.output_rate or audio.rate,
+                            self.output_channels or audio.channels)
         self.sd.check_output_settings(device=device, channels=audio.channels,
                                       dtype="int16", samplerate=audio.rate)
         with self.sd.RawOutputStream(device=device, channels=audio.channels,
@@ -89,3 +94,25 @@ def level(audio):
     samples = [s[0] for s in struct.iter_unpack("<h", audio.data)]
     return {"peak": max(map(abs, samples), default=0) / 32768,
             "rms": math.sqrt(sum(s*s for s in samples) / max(1, len(samples))) / 32768}
+
+def convert_pcm(audio, rate, channels):
+    """Linear interpolation for speech diagnostics; mono/stereo only."""
+    if rate <= 0 or channels not in (1, 2) or audio.channels not in (1, 2):
+        raise ValueError("Conversion supports positive rates and mono/stereo only")
+    if rate == audio.rate and channels == audio.channels:
+        return audio
+    frames = list(struct.iter_unpack("<" + "h" * audio.channels, audio.data))
+    if not frames:
+        return PCM(b"", rate, channels)
+    output = bytearray()
+    for i in range(max(1, round(len(frames) * rate / audio.rate))):
+        pos = min(i * audio.rate / rate, len(frames) - 1)
+        j = int(pos)
+        k = min(j + 1, len(frames) - 1)
+        values = [round(a + (b-a)*(pos-j)) for a,b in zip(frames[j], frames[k])]
+        if channels == 1:
+            values = [round(sum(values)/len(values))]
+        elif len(values) == 1:
+            values *= 2
+        output.extend(struct.pack("<" + "h"*channels, *values))
+    return PCM(bytes(output), rate, channels)
