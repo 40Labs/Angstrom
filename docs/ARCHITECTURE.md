@@ -28,3 +28,7 @@ Next steps: implement the core API, move weather behind it, add authenticated re
 ## Local audio boundary
 
 `AudioBackend` separates PCM capture/playback from hardware. PortAudio is the initial adapter and a mock supports hardware-free tests. Device selection is per-node configuration. See [audio diagnostics](AUDIO.md). No background listening or speech processing is implemented.
+
+## Intelligence boundary
+
+The text-only provider interface and local-first router under `services/intelligence/` can run on the current Mac or Pi. Cloud use is disabled by default and requires explicit approval; no automatic fallback on local failure. A mock supports offline development. Real model adapters, authenticated transport, persistent usage accounting and budget enforcement remain planned. Future GPU deployment changes provider placement rather than node hardware code. See [intelligence foundation](INTELLIGENCE.md).
