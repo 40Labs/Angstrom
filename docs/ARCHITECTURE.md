@@ -4,7 +4,7 @@ The bedside display is one frontend for a future shared Angstrom core. Initially
 
 ## Implemented today
 
-`apps/display/public/` contains the frontend, direct public Open-Meteo weather adapter, browser-local preferences, and cache. Calendar events are samples. No core, node agent, or multi-room synchronization is implemented yet.
+`apps/display/public/` contains the frontend, direct public Open-Meteo weather adapter, browser-local preferences, and cache. Calendar events are samples. A local audio diagnostic module exists under `agents/node/`; full node agent, core and multi-room synchronization remain unimplemented.
 
 ## Planned components
 
@@ -24,3 +24,7 @@ Commands use unique IDs and confirmed results to prevent duplicate execution. Do
 Voice requests will carry node ID, room, verified speaker, and conversation ID. Coordinate multiple microphones to avoid duplicate interactions. Speaker verification and sensitive-action approval remain unimplemented.
 
 Next steps: implement the core API, move weather behind it, add authenticated read-only Google Calendar, then register the first Pi node and implement synchronization. GitHub distributes code, never live calendar data or private runtime state.
+
+## Local audio boundary
+
+`AudioBackend` separates PCM capture/playback from hardware. PortAudio is the initial adapter and a mock supports hardware-free tests. Device selection is per-node configuration. See [audio diagnostics](AUDIO.md). No background listening or speech processing is implemented.
