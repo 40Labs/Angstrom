@@ -12,6 +12,6 @@
   },
   "tts": {
     "executable": "piper",
-    "model": "/absolute/path/en_US-lessac-medium.onnx"
+    "model": "/absolute/path/en_US-reza_ibrahim-medium.onnx"
   }
 }
