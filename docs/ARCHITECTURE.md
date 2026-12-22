@@ -27,7 +27,7 @@ Next steps: implement the core API, move weather behind it, add authenticated re
 
 ## Local audio boundary
 
-`AudioBackend` separates PCM capture/playback from hardware. PortAudio is the initial adapter and a mock supports hardware-free tests. Device selection is per-node configuration. See [audio diagnostics](AUDIO.md). No background listening is implemented.
+`AudioBackend` separates PCM capture/playback from hardware. PortAudio is the initial adapter and a mock supports hardware-free tests. Device selection is per-node configuration. See [audio diagnostics](AUDIO.md). Experimental opt-in local wake scanning is available.
 
 ## Intelligence boundary
 
@@ -36,3 +36,7 @@ The text-only provider interface and local-first router under `services/intellig
 ## Speech boundary
 
 Local Whisper.cpp and Piper adapters implement independent STT/TTS interfaces. The node voice prototype captures once, transcribes, handles basic commands and plays a response. See [voice setup](VOICE.md). No authenticated transport or live LLM integration yet.
+
+## Dynamic voice display (experimental)
+
+Run `python -m agents.node.voice_display --config ~/angstrom-voice.json` on the Pi instead of the static HTTP server, then open http://127.0.0.1:8080 on the Pi browser. Say Angstrom, pause until LISTENING appears, then speak. The local server exposes only the current voice state, not recordings or transcripts. It binds loopback only. Standby scans two-second audio chunks with Whisper, not a dedicated wake-word model; latency, missed words at chunk boundaries and CPU load are expected limitations. Capture pauses during inference and playback. The animation is decorative, not a live waveform. No automatic boot, remote access or production wake-word accuracy yet. Stop with Ctrl+C. Hardware validation pending.
