@@ -35,7 +35,7 @@ Open http://127.0.0.1:8080 in your browser. No frontend dependencies or build ar
 - Sample calendar layout with day navigation and event details.
 - Night-mode visual dimming, fullscreen control, responsive layout, and saved local preferences.
 
-Google Calendar access in the chat is separate from this app. The display does not yet have an authenticated calendar integration. Core services, node agents, multi-room synchronization, voice, automatic boot, and physical backlight control remain planned.
+Google Calendar access in the chat is separate from this app. The display does not yet have an authenticated calendar integration. A local node audio diagnostic foundation is available; full node agents, core services, multi-room synchronization, voice, automatic boot, and physical backlight control remain planned.
 
 See [architecture](docs/ARCHITECTURE.md), [branding](docs/BRAND.md), and [Pi setup](docs/RASPBERRY_PI.md).
 
@@ -54,3 +54,7 @@ Repository: https://github.com/40Labs/Angstrom
 The authoring checkout uses `upstream` for 40Labs/Angstrom and `origin` for the johnpforte/Angstrom fork, separate from the Sites publishing workflow. Source changes can be pushed to the fork and proposed to upstream through pull requests. The Raspberry Pi should pull merged updates from the 40Labs repository.
 
 Never commit account tokens, passwords, `.env` files, or private runtime/provider data. GitHub transfers code; the future core will synchronize live application state.
+
+## Audio diagnostics
+
+See [node audio setup and hardware acceptance tests](docs/AUDIO.md).
