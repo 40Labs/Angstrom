@@ -1,6 +1,6 @@
 # Local voice setup
 
-Python 3.10+ on 64-bit Raspberry Pi OS or macOS. Follow AUDIO.md for PortAudio and the Python environment. Install whisper.cpp from https://github.com/ggml-org/whisper.cpp using its build instructions (whisper-cli executable). Download the English base model using its model download script. Install Piper from https://github.com/OHF-Voice/piper1-gpl (pip install piper-tts in the active venv if supported); download en_US-lessac-medium.onnx and its matching .onnx.json from the Piper voice collection. Keep binaries and model files outside Git. Review upstream engine and voice licenses before redistribution. Verify CLI flags with --help; versions are not pinned yet.
+Python 3.10+ on 64-bit Raspberry Pi OS or macOS. Follow AUDIO.md for PortAudio and the Python environment. Install whisper.cpp from https://github.com/ggml-org/whisper.cpp using its build instructions (whisper-cli executable). Download the English base model using its model download script. Install Piper from https://github.com/OHF-Voice/piper1-gpl (pip install piper-tts in the active venv if supported); download en_US-reza_ibrahim-medium.onnx and its matching .onnx.json from the Piper voice collection. Keep binaries and model files outside Git. Review upstream engine and voice licenses before redistribution. Verify CLI flags with --help; versions are not pinned yet.
 
 From the repository root:
 
