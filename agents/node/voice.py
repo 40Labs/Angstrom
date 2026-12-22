@@ -4,7 +4,7 @@ import json
 import re
 from datetime import datetime
 from pathlib import Path
-from agents.node.audio import PortAudioBackend, MockBackend, level
+from agents.node.audio import PortAudioBackend, MockBackend, level, convert_pcm
 from services.speech.local import WhisperCpp, Piper, MockSTT, MockTTS
 
 def respond(text):
@@ -19,7 +19,7 @@ def voice_once(audio, stt, tts, seconds=5, handler=respond):
     recording = audio.capture(seconds)
     if level(recording)["rms"] < 0.001:
         return "", ""
-    transcript = stt.transcribe(recording).strip()
+    transcript = stt.transcribe(convert_pcm(recording, 16000, 1)).strip()
     if not transcript:
         return "", ""
     response = handler(transcript)
