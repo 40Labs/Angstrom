@@ -15,16 +15,28 @@ def respond(text):
         return "Hello. Angstrom is ready."
     return "I heard: " + text[:500]
 
-def voice_once(audio, stt, tts, seconds=5, handler=respond):
-    recording = audio.capture(seconds)
-    if level(recording)["rms"] < 0.001:
-        return "", ""
-    transcript = stt.transcribe(convert_pcm(recording, 16000, 1)).strip()
-    if not transcript:
-        return "", ""
-    response = handler(transcript)
-    audio.play(tts.synthesize(response))
-    return transcript, response
+def voice_once(audio, stt, tts, seconds=5, handler=respond,
+               notify=lambda state: None, initial_text=None):
+    try:
+        notify("listening")
+        if initial_text is None:
+            recording = audio.capture(seconds)
+            if level(recording)["rms"] < 0.001:
+                return "", ""
+            notify("processing")
+            transcript = stt.transcribe(convert_pcm(recording, 16000, 1)).strip()
+        else:
+            notify("processing")
+            transcript = initial_text.strip()
+        if not transcript:
+            return "", ""
+        response = handler(transcript)
+        speech = tts.synthesize(response)
+        notify("speaking")
+        audio.play(speech)
+        return transcript, response
+    finally:
+        notify("standby")
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
