@@ -1,0 +1,17 @@
+{
+  "audio": {
+    "input_device": "ReSpeaker",
+    "output_device": "ReSpeaker",
+    "rate": 16000,
+    "channels": 1
+  },
+  "stt": {
+    "executable": "whisper-cli",
+    "model": "/absolute/path/ggml-base.en.bin",
+    "language": "en"
+  },
+  "tts": {
+    "executable": "piper",
+    "model": "/absolute/path/en_US-lessac-medium.onnx"
+  }
+}
