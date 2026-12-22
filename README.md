@@ -70,3 +70,7 @@ See [Whisper.cpp and Piper setup](docs/VOICE.md). A manually triggered local voi
 ## Dynamic voice display (experimental)
 
 Run `python -m agents.node.voice_display --config ~/angstrom-voice.json` on the Pi instead of the static HTTP server, then open http://127.0.0.1:8080 on the Pi browser. Say Angstrom, pause until LISTENING appears, then speak. The local server exposes only the current voice state, not recordings or transcripts. It binds loopback only. Standby scans two-second audio chunks with Whisper, not a dedicated wake-word model; latency, missed words at chunk boundaries and CPU load are expected limitations. Capture pauses during inference and playback. The animation is decorative, not a live waveform. No automatic boot, remote access or production wake-word accuracy yet. Stop with Ctrl+C. Hardware validation pending.
+
+## Engineering baseline and integration gate
+
+See [December project baseline](docs/PROJECT_BASELINE.md) for current deliverables, requirements, acceptance and distributed upgrade path. This static voice prototype must be reconciled with the separate React/FastAPI foundation PR #3 before release. No merge or production deployment is implied.
