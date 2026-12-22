@@ -4,6 +4,7 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#0c1117"><meta name="description" content="Angstrom bedside display. Your time, weather, and day ahead, in a quiet interface.">
   <title>Angstrom · 40Labs</title><link rel="icon" type="image/png" href="assets/40labs-emblem.png"><link rel="stylesheet" href="style.css"><script src="weather.js" defer></script><script src="app.js" defer></script>
+<link rel="stylesheet" href="voice.css"><script src="voice.js" defer></script>
 </head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
@@ -28,4 +29,36 @@
 </main>
 <dialog id="settings-dialog"><form id="settings-form"><div class="dialog-heading"><div><p class="eyebrow">MAKE YOURSELF AT HOME</p><h1>Display settings</h1></div><button type="button" class="close" data-close aria-label="Close settings">×</button></div><label>Clock format<select id="clock-format"><option value="12">12 hour</option><option value="24">24 hour</option></select></label><label>Temperature<select id="temperature-unit"><option value="f">Fahrenheit · °F</option><option value="c">Celsius · °C</option></select></label><label>Night mode brightness<input id="brightness" type="range" min="20" max="70" step="5"><span class="help">Visual dimming only. Hardware backlight control comes with Pi setup.</span></label><div class="integration-note"><span class="status-dot"></span><div><strong>A first look at Angstrom</strong><p>The clock uses this device’s local time. Weather comes from Open-Meteo for Vestal, NY 13850 and refreshes every 15 minutes. Calendar events remain samples until the display’s Google Calendar integration is connected.</p></div></div><button class="primary" type="submit">Save preferences</button></form></dialog>
 <dialog id="event-dialog"><div class="dialog-heading"><p class="eyebrow">SAMPLE CALENDAR EVENT</p><button class="close" data-close aria-label="Close event">×</button></div><h1 id="event-title"></h1><p id="event-time"></p><p id="event-description" class="event-description"></p><button class="primary" data-close>Back to your day</button></dialog>
+<section id="voice-overlay" hidden aria-live="polite">
+  <header class="voice-heading"><span>ANGSTROM</span><span>BEDSIDE NODE</span></header>
+  <div class="voice-center">
+    <svg class="voice-orb" viewBox="0 0 300 300" aria-hidden="true">
+      <circle cx="150" cy="150" r="137" opacity=".25"/>
+      <circle cx="150" cy="150" r="117" opacity=".45"/>
+      <circle class="orbit" cx="150" cy="150" r="96" stroke-width="2"/>
+      <circle cx="150" cy="150" r="75" opacity=".35"/>
+      <rect class="bar" x="86" y="144" width="3" height="12" rx="1.5" style="animation-delay:-0s"/>
+<rect class="bar" x="93" y="123.17503898049816" width="3" height="53.64992203900368" rx="1.5" style="animation-delay:-0.09s"/>
+<rect class="bar" x="100" y="138.63363685743656" width="3" height="22.732726285126912" rx="1.5" style="animation-delay:-0.18s"/>
+<rect class="bar" x="107" y="124.55789167111762" width="3" height="50.88421665776476" rx="1.5" style="animation-delay:-0.27s"/>
+<rect class="bar" x="114" y="133.62361962608924" width="3" height="32.75276074782154" rx="1.5" style="animation-delay:-0.36s"/>
+<rect class="bar" x="121" y="127.23177063490671" width="3" height="45.53645873018659" rx="1.5" style="animation-delay:-0.44999999999999996s"/>
+<rect class="bar" x="128" y="129.30263156053562" width="3" height="41.39473687892878" rx="1.5" style="animation-delay:-0.54s"/>
+<rect class="bar" x="135" y="131.0191206430223" width="3" height="37.9617587139554" rx="1.5" style="animation-delay:-0.63s"/>
+<rect class="bar" x="142" y="125.95760188801358" width="3" height="48.08479622397282" rx="1.5" style="animation-delay:-0.72s"/>
+<rect class="bar" x="149" y="135.66844796425713" width="3" height="28.663104071485773" rx="1.5" style="animation-delay:-0.8099999999999999s"/>
+<rect class="bar" x="156" y="123.81065267052931" width="3" height="52.378694658941384" rx="1.5" style="animation-delay:-0.8999999999999999s"/>
+<rect class="bar" x="163" y="140.87102045790184" width="3" height="18.25795908419635" rx="1.5" style="animation-delay:-0.99s"/>
+<rect class="bar" x="170" y="123.00434909700394" width="3" height="53.99130180599211" rx="1.5" style="animation-delay:-1.08s"/>
+<rect class="bar" x="177" y="141.7186314960944" width="3" height="16.5627370078112" rx="1.5" style="animation-delay:-1.17s"/>
+<rect class="bar" x="184" y="123.59223263937886" width="3" height="52.81553472124226" rx="1.5" style="animation-delay:-1.26s"/>
+<rect class="bar" x="191" y="136.45977456553447" width="3" height="27.080450868931067" rx="1.5" style="animation-delay:-1.3499999999999999s"/>
+<rect class="bar" x="198" y="125.5352657053348" width="3" height="48.92946858933042" rx="1.5" style="animation-delay:-1.44s"/>
+<rect class="bar" x="205" y="131.70161586053976" width="3" height="36.59676827892049" rx="1.5" style="animation-delay:-1.53s"/>
+<rect class="bar" x="212" y="128.7044238755365" width="3" height="42.59115224892703" rx="1.5" style="animation-delay:-1.6199999999999999s"/>
+    </svg>
+    <h1 id="voice-label"></h1><p id="voice-detail"></p>
+  </div>
+  <p class="voice-heading">LOCAL VOICE ENGINE</p>
+</section>
 </body></html>
