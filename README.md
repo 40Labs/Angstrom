@@ -35,7 +35,7 @@ Open http://127.0.0.1:8080 in your browser. No frontend dependencies or build ar
 - Sample calendar layout with day navigation and event details.
 - Night-mode visual dimming, fullscreen control, responsive layout, and saved local preferences.
 
-Google Calendar access in the chat is separate from this app. The display does not yet have an authenticated calendar integration. A local node audio diagnostic foundation is available; full node agents, core services, multi-room synchronization, voice, automatic boot, and physical backlight control remain planned.
+Google Calendar access in the chat is separate from this app. The display does not yet have an authenticated calendar integration. A local node audio diagnostic foundation is available; full node agents, core services, multi-room synchronization, continuous voice, automatic boot, and physical backlight control remain planned.
 
 See [architecture](docs/ARCHITECTURE.md), [branding](docs/BRAND.md), and [Pi setup](docs/RASPBERRY_PI.md).
 
@@ -62,3 +62,7 @@ See [node audio setup and hardware acceptance tests](docs/AUDIO.md).
 ## Intelligence foundation
 
 Run `python -m services.intelligence.demo "Hello Angstrom"` for an offline mock demonstration (Python 3.10+). See [intelligence architecture](docs/INTELLIGENCE.md). Real LLM providers and core integration remain planned.
+
+## Local voice prototype
+
+See [Whisper.cpp and Piper setup](docs/VOICE.md). A manually triggered local voice loop and mock mode are available; real hardware and engine acceptance are pending.
