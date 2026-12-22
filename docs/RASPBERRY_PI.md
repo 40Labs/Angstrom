@@ -25,3 +25,7 @@ git -C ~/angstrom pull --ff-only
 ```
 
 Refresh Chromium after pulling. Keep Pi runtime configuration and secrets outside tracked source. Automatic startup, service supervision, hardware controls, and the core/node services still need implementation.
+
+## Audio hardware
+
+See [audio setup and acceptance tests](AUDIO.md) for the ReSpeaker and interchangeable USB audio devices. The audio diagnostic CLI runs independently of the display.
