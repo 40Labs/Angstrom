@@ -58,3 +58,7 @@ Never commit account tokens, passwords, `.env` files, or private runtime/provide
 ## Audio diagnostics
 
 See [node audio setup and hardware acceptance tests](docs/AUDIO.md).
+
+## Intelligence foundation
+
+Run `python -m services.intelligence.demo "Hello Angstrom"` for an offline mock demonstration (Python 3.10+). See [intelligence architecture](docs/INTELLIGENCE.md). Real LLM providers and core integration remain planned.
