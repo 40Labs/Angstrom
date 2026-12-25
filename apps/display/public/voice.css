@@ -1,0 +1,17 @@
+#voice-overlay[hidden]{display:none}
+#voice-overlay{position:fixed;inset:0;z-index:100;background:#0c1117;color:#efefec;display:grid;grid-template-rows:auto 1fr auto;justify-items:center;padding:clamp(18px,4vw,48px);box-sizing:border-box}
+.voice-heading{width:100%;display:flex;justify-content:space-between;letter-spacing:.24em;color:#e9a51a;font-size:clamp(10px,1.5vw,16px)}
+.voice-heading span:last-child{color:#92999e}
+.voice-center{display:grid;place-items:center;align-content:center;gap:12px;width:100%;min-height:0}
+.voice-orb{width:min(55vh,65vw,420px);max-height:55vh;overflow:visible;color:#e9a51a}
+.voice-orb circle{fill:none;stroke:currentColor;transform-origin:150px 150px}
+.voice-orb .orbit{stroke-dasharray:32 12 75 20;animation:voice-spin 12s linear infinite}
+.voice-orb .bar{fill:currentColor;transform-box:fill-box;transform-origin:center;animation:voice-wave .85s ease-in-out infinite alternate}
+#voice-overlay[data-state=processing] .bar{animation-duration:1.7s}
+#voice-overlay[data-state=speaking] .bar{animation-duration:.45s}
+#voice-overlay[data-state=error] .voice-orb{color:#92999e}
+#voice-label{font-size:clamp(16px,3vw,32px);letter-spacing:.3em;font-weight:400;margin:0}
+#voice-detail{color:#92999e;text-align:center;margin:0}
+@keyframes voice-spin{to{transform:rotate(360deg)}}
+@keyframes voice-wave{from{transform:scaleY(.25)}to{transform:scaleY(1.1)}}
+@media(prefers-reduced-motion:reduce){.voice-orb *{animation:none!important}}

@@ -4,7 +4,7 @@ The bedside display is one frontend for a future shared Angstrom core. Initially
 
 ## Implemented today
 
-`apps/display/public/` contains the frontend, direct public Open-Meteo weather adapter, browser-local preferences, and cache. Calendar events are samples. No core, node agent, or multi-room synchronization is implemented yet.
+`apps/display/public/` contains the frontend, direct public Open-Meteo weather adapter, browser-local preferences, and cache. Calendar events are samples. A local audio diagnostic module exists under `agents/node/`; full node agent, core and multi-room synchronization remain unimplemented.
 
 ## Planned components
 
@@ -24,3 +24,19 @@ Commands use unique IDs and confirmed results to prevent duplicate execution. Do
 Voice requests will carry node ID, room, verified speaker, and conversation ID. Coordinate multiple microphones to avoid duplicate interactions. Speaker verification and sensitive-action approval remain unimplemented.
 
 Next steps: implement the core API, move weather behind it, add authenticated read-only Google Calendar, then register the first Pi node and implement synchronization. GitHub distributes code, never live calendar data or private runtime state.
+
+## Local audio boundary
+
+`AudioBackend` separates PCM capture/playback from hardware. PortAudio is the initial adapter and a mock supports hardware-free tests. Device selection is per-node configuration. See [audio diagnostics](AUDIO.md). Experimental opt-in local wake scanning is available.
+
+## Intelligence boundary
+
+The text-only provider interface and local-first router under `services/intelligence/` can run on the current Mac or Pi. Cloud use is disabled by default and requires explicit approval; no automatic fallback on local failure. A mock supports offline development. Real model adapters, authenticated transport, persistent usage accounting and budget enforcement remain planned. Future GPU deployment changes provider placement rather than node hardware code. See [intelligence foundation](INTELLIGENCE.md).
+
+## Speech boundary
+
+Local Whisper.cpp and Piper adapters implement independent STT/TTS interfaces. The node voice prototype captures once, transcribes, handles basic commands and plays a response. See [voice setup](VOICE.md). No authenticated transport or live LLM integration yet.
+
+## Dynamic voice display (experimental)
+
+Run `python -m agents.node.voice_display --config ~/angstrom-voice.json` on the Pi instead of the static HTTP server, then open http://127.0.0.1:8080 on the Pi browser. Say Angstrom, pause until LISTENING appears, then speak. The local server exposes only the current voice state, not recordings or transcripts. It binds loopback only. Standby scans two-second audio chunks with Whisper, not a dedicated wake-word model; latency, missed words at chunk boundaries and CPU load are expected limitations. Capture pauses during inference and playback. The animation is decorative, not a live waveform. No automatic boot, remote access or production wake-word accuracy yet. Stop with Ctrl+C. Hardware validation pending.
